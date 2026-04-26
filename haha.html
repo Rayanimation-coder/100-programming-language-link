@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>101 Programming Languages</title>
+
+<style>
+body{
+    margin:0;
+    background:#0a0a0a;
+    color:#fff;
+    font-family:monospace;
+}
+
+h1{
+    text-align:center;
+    color:#00ff99;
+    margin:10px;
+}
+
+.topbar{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+select{
+    padding:6px;
+    background:#111;
+    color:#0f0;
+    border:1px solid #0f0;
+}
+
+.counter{
+    text-align:center;
+    color:#0f0;
+    margin:10px;
+}
+
+/* GRID 10 KOLOM */
+.grid{
+    display:grid;
+    grid-template-columns: repeat(10, 120px);
+    gap:8px;
+    width:1200px;
+    margin:auto;
+}
+
+.box{
+    background:#111;
+    border-radius:12px;
+    text-align:center;
+    padding:8px;
+    box-shadow:-2px 0 5px #000, 2px 0 5px #fff;
+}
+
+.l1{ font-size:13px; font-weight:bold; }
+.l2{ font-size:11px; color:#0f0; }
+.l3{ font-size:9px; color:#888; }
+</style>
+</head>
+
+<body>
+
+<h1 id="title">101 Programming Languages</h1>
+
+<div class="topbar">
+<select id="lang" onchange="render()">
+<option value="id">Indonesia</option>
+<option value="en">English</option>
+<option value="es">Español</option>
+<option value="my">Malay</option>
+<option value="jp">日本語</option>
+<option value="kr">한국어</option>
+</select>
+</div>
+
+<div class="counter" id="counter"></div>
+<div class="grid" id="grid"></div>
+
+<script>
+
+/* ================= 101 DATA ================= */
+const data = [
+["Scratch",".sb3"],
+["HTML",".html"],
+["Markdown",".md"],
+["CSS",".css"],
+["JSON",".json"],
+["XML",".xml"],
+["YAML",".yaml"],
+["Python",".py"],
+["Ruby",".rb"],
+["PHP",".php"],
+
+["JavaScript",".js"],
+["Lua",".lua"],
+["Bash",".sh"],
+["Batch",".bat"],
+["SQL",".sql"],
+["Dart",".dart"],
+["AutoIt",".au3"],
+["GML",".gml"],
+["Hack",".hh"],
+["CoffeeScript",".coffee"],
+
+["TypeScript",".ts"],
+["VB.NET",".vb"],
+["Pascal",".pas"],
+["R",".r"],
+["Groovy",".groovy"],
+["Perl",".pl"],
+["Tcl",".tcl"],
+["REBOL",".rebol"],
+["Julia",".jl"],
+["MATLAB",".m"],
+
+["SAS",".sas"],
+["SPSS",".sps"],
+["AutoHotkey",".ahk"],
+["PowerShell",".ps1"],
+["Haxe",".hx"],
+["Nim",".nim"],
+["Crystal",".cr"],
+["D",".d"],
+["Oberon",".obn"],
+["Go",".go"],
+
+["C",".c"],
+["C#",".cs"],
+["Java",".java"],
+["Kotlin",".kt"],
+["Swift",".swift"],
+["Objective-C",".m"],
+["Scala",".scala"],
+["F#",".fs"],
+["Zig",".zig"],
+["Vala",".vala"],
+
+["Elixir",".ex"],
+["Erlang",".erl"],
+["Rust",".rs"],
+["C++",".cpp"],
+["Haskell",".hs"],
+["Lisp",".lisp"],
+["Prolog",".pl"],
+["Assembly",".asm"],
+["Brainfuck",".bf"],
+["COBOL",".cbl"],
+
+["Fortran",".f"],
+["Ada",".adb"],
+["PL/I",".pli"],
+["Smalltalk",".st"],
+["Solidity",".sol"],
+["Vyper",".vy"],
+["Lean",".lean"],
+["Isabelle",".thy"],
+["Coq",".v"],
+["Datalog",".dl"],
+
+["Mercury",".m"],
+["Self",".self"],
+["Forth",".fth"],
+["Factor",".factor"],
+["Joy",".joy"],
+["INTERCAL",".i"],
+["BCPL",".bcp"],
+["B",".b"],
+["APL",".apl"],
+["J",".ijs"],
+
+["K",".k"],
+["SNOBOL",".snobol"],
+["Icon",".icn"],
+["Pilot",".pil"],
+["Mumps",".m"],
+["RPG",".rpg"],
+["CL",".clle"],
+["Eiffel",".e"],
+["ALGOL",".a68"],
+["Simula",".sim"],
+
+["PL/SQL",".sql"],
+["Scheme",".scm"],
+["Common Lisp",".lisp"],
+["Idris",".idr"],
+["Agda",".agda"],
+["OCaml",".ml"],
+["F# Extended",".fs"],
+["Lean Prover 2",".lean"],
+["Binary",".bin"],
+];
+
+/* ================= MULTI LANGUAGE UI ================= */
+const ui = {
+id:"101 Bahasa Pemrograman",
+en:"101 Programming Languages",
+es:"101 Lenguajes de Programación",
+my:"101 Bahasa Pengaturcaraan",
+jp:"101 プログラミング言語",
+kr:"101 프로그래밍 언어"
+};
+
+let lang="id";
+
+/* ================= RENDER ================= */
+function render(){
+
+document.getElementById("title").innerText = ui[lang];
+
+const grid=document.getElementById("grid");
+grid.innerHTML="";
+
+data.forEach(x=>{
+
+const box=document.createElement("div");
+box.className="box";
+
+box.innerHTML=`
+<div class="l1">${x[0]}</div>
+<div class="l2">${x[1]}</div>
+`;
+
+grid.appendChild(box);
+});
+
+document.getElementById("counter").innerText =
+data.length + " / 99 VALID";
+}
+
+document.getElementById("lang").addEventListener("change",(e)=>{
+lang=e.target.value;
+render();
+});
+
+render();
+
+</script>
+
+</body>
+</html>
